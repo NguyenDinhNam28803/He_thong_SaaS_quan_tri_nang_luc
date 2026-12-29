@@ -5,9 +5,9 @@ import morgan from 'morgan';
 import swaggerUi from 'swagger-ui-express';
 import { env } from './config/env';
 import { swaggerSpec } from './config/swagger';
-import { AppError } from './core/errors/AppError';
-import { globalErrorMiddleware } from './core/middlewares/error.middleware';
-import { authRouter } from './modules/auth/auth.routes';
+import { globalErrorMiddleware } from './middlewares/error.middleware';
+import { apiV1Router } from './routes';
+import { AppError } from './utils/AppError';
 
 export function createApp(): express.Application {
   const app = express();
@@ -27,6 +27,7 @@ export function createApp(): express.Application {
     res.status(200).json({
       success: true,
       service: 'sfia-saas-backend',
+      architecture: 'Node.js TypeScript MVC RESTful API',
       environment: env.NODE_ENV,
       timestamp: new Date().toISOString(),
     });
@@ -36,7 +37,7 @@ export function createApp(): express.Application {
   app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
   // API v1 Routes
-  app.use('/api/v1/auth', authRouter);
+  app.use('/api/v1', apiV1Router);
 
   // 404 Handler
   app.use((req, _res, next) => {

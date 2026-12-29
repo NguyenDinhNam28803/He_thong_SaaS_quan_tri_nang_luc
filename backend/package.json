@@ -1,12 +1,13 @@
 {
   "name": "sfia-saas-backend",
   "version": "1.0.0",
-  "description": "Backend REST API - Nền tảng SaaS Quản trị Ma trận Năng lực SFIA 9 & AI Staffing",
+  "description": "Backend RESTful API (Node.js TypeScript MVC) - Nền tảng SaaS Quản trị Ma trận Năng lực SFIA 9 & AI Staffing",
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/__tests__/core-and-ai.test.ts",
     "start": "node dist/server.js"
   },
   "dependencies": {

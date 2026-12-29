@@ -8,7 +8,7 @@ import {
   NonAttribute,
 } from 'sequelize';
 import { sequelize } from '../config/database';
-import { UserRole } from '../core/types/express';
+import { UserRole } from '../types/express';
 import { Organization } from './Organization.model';
 
 export class User extends Model<InferAttributes<User>, InferCreationAttributes<User>> {

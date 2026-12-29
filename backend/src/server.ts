@@ -9,7 +9,7 @@ async function bootstrap(): Promise<void> {
 
     const app = createApp();
     app.listen(env.PORT, () => {
-      console.log(`🚀 SFIA 9 SaaS API đang chạy tại http://localhost:${env.PORT}`);
+      console.log(`🚀 SFIA 9 SaaS API (Node.js TypeScript MVC) đang chạy tại http://localhost:${env.PORT}`);
       console.log(`📘 Swagger UI: http://localhost:${env.PORT}/api-docs`);
     });
   } catch (error) {

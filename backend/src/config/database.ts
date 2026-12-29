@@ -5,7 +5,7 @@ export const sequelize = new Sequelize(env.DB_NAME, env.DB_USER, env.DB_PASSWORD
   host: env.DB_HOST,
   port: env.DB_PORT,
   dialect: 'mssql',
-  logging: env.NODE_ENV === 'development' ? false : false,
+  logging: false,
   dialectOptions: {
     options: {
       encrypt: env.DB_ENCRYPT,
