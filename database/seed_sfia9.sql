@@ -25,7 +25,7 @@ DECLARE @Org2Id INT = (SELECT id FROM dbo.Organizations WHERE slug = 'vietcloud'
 -- ============================================================================
 -- 2. SEED USERS MẪU (Mật khẩu: Password@123 - bcrypt hash 10 rounds)
 -- ============================================================================
-DECLARE @DefaultHash NVARCHAR(255) = '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy';
+DECLARE @DefaultHash NVARCHAR(255) = '$2b$10$9BaXiDUQS2kZGxBFdqCmK.2bmsp4W.cL.JxPJszZlj0ghmutss/y2';
 
 INSERT INTO dbo.Users (organization_id, email, password_hash, role, is_active)
 VALUES
